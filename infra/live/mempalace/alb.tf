@@ -56,12 +56,19 @@ resource "aws_lb_target_group" "mempalace" {
   vpc_id      = module.mempalace_vpc.vpc_id
   target_type = "ip"
 
+  # Tuned for wake time (2026-12-09). The old 30s x 3 meant a freshly
+  # started task waited 60-90s to turn healthy even though the server
+  # answers /healthz about 8s after the container starts (measured on the
+  # 2026-12-09 wake: container up 15:02:53, first ALB check 200 at
+  # 15:03:03). 10s x 2 brings that to 10-20s. A slow cold start is covered
+  # by the ECS service's health_check_grace_period_seconds (module default
+  # 90s), so the shorter checks can't kill a task that is still booting.
   health_check {
     enabled             = true
-    healthy_threshold   = 3
+    healthy_threshold   = 2
     unhealthy_threshold = 3
-    interval            = 30
-    timeout             = 10
+    interval            = 10
+    timeout             = 5
     path                = "/healthz"
     protocol            = "HTTP"
     matcher             = "200"
@@ -144,12 +151,13 @@ resource "aws_lb_target_group" "magnetlegal" {
   vpc_id      = module.mempalace_vpc.vpc_id
   target_type = "ip"
 
+  # Same wake-time tuning as aws_lb_target_group.mempalace above.
   health_check {
     enabled             = true
-    healthy_threshold   = 3
+    healthy_threshold   = 2
     unhealthy_threshold = 3
-    interval            = 30
-    timeout             = 10
+    interval            = 10
+    timeout             = 5
     path                = "/healthz"
     protocol            = "HTTP"
     matcher             = "200"

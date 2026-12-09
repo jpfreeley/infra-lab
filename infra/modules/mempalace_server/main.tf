@@ -436,6 +436,11 @@ resource "aws_ecs_service" "this" {
     assign_public_ip = var.assign_public_ip
   }
 
+  # ALB health checks are ignored for this long after a task starts, so a
+  # slow cold start (embedding model load, Qdrant shard recovery) can't get
+  # the task replaced before it is ready. Only valid with a load balancer.
+  health_check_grace_period_seconds = var.target_group_arn != null ? var.health_check_grace_period : null
+
   dynamic "load_balancer" {
     for_each = var.target_group_arn != null ? [1] : []
     content {
