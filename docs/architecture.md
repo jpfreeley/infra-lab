@@ -37,6 +37,7 @@ Checked against Terraform state on 2026-11-12.
 | Area | State |
 | --- | --- |
 | Organization, SCPs, security services, state backend | Deployed |
+| Control Tower enrollment | Deployed 2026-12-18: the four Terraform-managed OUs and all five member accounts are registered on baseline 5.0 (ADR-039) |
 | dev | Only the scheduled Lambdas (MemPalace idle teardown and wake, a batch job), their EventBridge schedules, an S3 bucket and secrets are deployed. The VPC pair, ECS, SQS, Step Functions, Aurora, CloudWatch and Backup resources are defined but not deployed. |
 | staging, prod | Network layer defined (VPC pair, NACLs, S3 endpoints), not deployed |
 | MemPalace | Deployed (one tenant service running; the second tenant's service is off); the stack is torn down automatically after 90 minutes idle |

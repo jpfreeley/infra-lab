@@ -15,6 +15,7 @@ infra/
 │   └── workspaces/   # Remote dev desktop (EC2 + DCV, account 815802018602)
 ├── mgmt/              # Management account resources
 │   ├── backend/       # Terraform state S3 + DynamoDB
+│   ├── controltower/  # Control Tower OU registration, enrollment roles (ADR-039)
 │   └── org/           # AWS Organizations, OUs, SCPs, accounts
 ├── modules/           # Reusable Terraform modules
 ├── policy/            # Policy-as-code
