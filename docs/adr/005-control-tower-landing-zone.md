@@ -2,7 +2,9 @@
 
 ## Status
 
-Accepted
+Accepted. Amended by [ADR-039](039-control-tower-ou-enrollment.md): OUs are
+registered from `infra/mgmt/controltower`, and accounts are created with
+`aws_organizations_account`, not Account Factory.
 
 ## Context
 
